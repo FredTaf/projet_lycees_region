@@ -30,10 +30,9 @@ Exécutez le script depuis la racine du projet :
 ```bash
 uv run main.py
 ```
-Vous devez obtenir la création du fichier `xxx` et la sortie ci-dessous
-```text
-
-```
+Vous devez obtenir la création des fichiers 
+* `figures/nuage-ips-mentions.png`
+* `figures/barres-tranches-ips-mentions.png`
 
 ## Résultats
 Code région (IPS) : 93
@@ -63,3 +62,4 @@ Par secteur : nombre de lycées, taux de mentions moyen, IPS moyen, valeur ajout
 Corrélation entre l'IPS et le taux de mentions
 
 * `figures/nuage-ips-mentions.png` : sauve le graphe IPS / mentions / secteurs.
+* `figures/barres-tranches-ips-mentions.png` : sauve le graphe IPS / mentions / secteurs.

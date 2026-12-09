@@ -62,6 +62,7 @@ def verif():
     Compte les valeurs manquantes par colonne.
     """
     return resultats.isna().sum()
+    # return nb_ips, nb_res, nb_merge
 
 
 def compte():
@@ -118,9 +119,8 @@ def ecart():
 
 def ips_taux_secteur():
     """
-    Crée un nuage de points avec l'IPS et le taux de mentions, une couleur par secteur.
+    Nuage de points avec l'IPS et le taux de mentions, avec couleur par secteur.
     """
-    plt.figure(figsize=(10, 6))
     plt.scatter(
         resultats[resultats["secteur"] == "public"]["ips_voie_gt"],
         resultats[resultats["secteur"] == "public"]["taux_men_total"],
@@ -135,8 +135,53 @@ def ips_taux_secteur():
     )
     plt.xlabel("IPS")
     plt.ylabel("Taux de mentions")
-    plt.title("Nuage de points : IPS et taux de mentions par secteur")
+    plt.title("IPS et taux de mentions par secteur")
     plt.legend()
     plt.grid()
     plt.savefig("figures/nuage-ips-mentions.png")
+    plt.show()
+
+
+def mentions_par_tranche():
+    """
+    Taux de mentions moyen par tranche d'IPS et par secteur,
+    plus l'effectif de chaque barre.
+    """
+    # creation d'un df en copie avec nettoyage des lignes sans IPS ou sans taux de mentions
+    resultats_nettoyes = resultats.dropna(
+        subset=["ips_voie_gt", "taux_men_total"]
+    ).copy()
+
+    # creation des tranches d'IPS à voir si il faut ajuster les bornes
+    bornes = [60, 95, 115, 130, 170]
+    etiquettes = ["< 95", "95 - 115", "115 - 130", "130 et +"]
+    resultats_nettoyes["tranche_ips"] = pd.cut(
+        resultats_nettoyes["ips_voie_gt"], bins=bornes, labels=etiquettes, right=False
+    )
+
+    # Calcul de la moyenne et de l'effectif par tranche et par secteur
+    stats = (
+        resultats_nettoyes.groupby(["tranche_ips", "secteur"], observed=False)[
+            "taux_men_total"
+        ]
+        .agg(moyenne="mean", effectif="count")
+        .unstack()
+    )
+
+    # On garde l'ordre Public (bleu) puis Privé (rouge) comme dans votre nuage de points
+    secteurs = ["public", "privé sous contrat"]
+    ax = stats["moyenne"][secteurs].plot(
+        kind="bar",
+        color=["blue", "red"],
+    )
+
+    # Ajout de l'effectif (n=...) au-dessus de chaque barre
+    for conteneur, secteur in zip(ax.containers, secteurs):
+        ax.bar_label(conteneur, fmt="%.1f")
+
+    plt.xlabel("Tranche d'IPS")
+    plt.ylabel("Taux de mentions moyen (%)")
+    plt.title("Taux de mentions moyen par tranche d'IPS et par secteur")
+    plt.legend(["Public", "Privé sous contrat"])
+    plt.savefig("figures/barres-tranches-ips-mentions.png")
     plt.show()

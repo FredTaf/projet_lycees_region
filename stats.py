@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import pandas as pd
 
 # Lire les deux fichiers avec pd.read_csv, code uai en texte, j'ai ajouté les codes région en texte.
@@ -113,3 +114,29 @@ def ecart():
         f"Écart entre le taux de mentions moyen des lycées privés et publics : {ecart_men:.1f} %"
     )
     print(f"Écart entre l'IPS moyen des lycées privés et publics : {ecart_ips:.1f}")
+
+
+def ips_taux_secteur():
+    """
+    Crée un nuage de points avec l'IPS et le taux de mentions, une couleur par secteur.
+    """
+    plt.figure(figsize=(10, 6))
+    plt.scatter(
+        resultats[resultats["secteur"] == "public"]["ips_voie_gt"],
+        resultats[resultats["secteur"] == "public"]["taux_men_total"],
+        color="blue",
+        label="Public",
+    )
+    plt.scatter(
+        resultats[resultats["secteur"] == "privé sous contrat"]["ips_voie_gt"],
+        resultats[resultats["secteur"] == "privé sous contrat"]["taux_men_total"],
+        color="red",
+        label="Privé sous contrat",
+    )
+    plt.xlabel("IPS")
+    plt.ylabel("Taux de mentions")
+    plt.title("Nuage de points : IPS et taux de mentions par secteur")
+    plt.legend()
+    plt.grid()
+    plt.savefig("figures/nuage-ips-mentions.png")
+    plt.show()

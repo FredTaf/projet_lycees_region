@@ -8,6 +8,7 @@ Les données se trouvent dans le dossier `data/`, où **une ligne correspond à 
 Dans les fichiers la régions porte le même nom, le code de la région est bien `93`.
 Dans IPS il faut utiliser `code_region_insee`avec le code `93`pour sortir la bonne data.
 Dans Résultats il faut utiliser `code_region` avec le code `93`pour sortir la bonne data.
+* `figures/nuage-ips-mentions.png` : sauve le graphe IPS / mentions / secteurs.
 
 ### Extraction et Nettoyage
 Lire les deux fichiers avec pd.read_csv, code uai en texte
@@ -60,3 +61,5 @@ IPS moyen des lycées publics :110.4
 
 Par secteur : nombre de lycées, taux de mentions moyen, IPS moyen, valeur ajoutée moyenne
 Corrélation entre l'IPS et le taux de mentions
+
+* `figures/nuage-ips-mentions.png` : sauve le graphe IPS / mentions / secteurs.

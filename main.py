@@ -1,4 +1,12 @@
-from stats import code_region, compte, ecart, l_privees, l_publics, verif
+from stats import (
+    code_region,
+    compte,
+    ecart,
+    ips_taux_secteur,
+    l_privees,
+    l_publics,
+    verif,
+)
 
 # Identifie que le code région soit bien le même dans les deux fichiers
 code_ips, code_res = code_region("PROVENCE-ALPES-COTE D'AZUR")
@@ -9,6 +17,7 @@ print(f"Code région (Résultats) : {code_res}")
 print("Nombre de valeurs manquantes par colonne après le merge :")
 print(verif())
 
+# Compte le nombre de lycées dans chaque fichier et après le merge
 ips, resultats, resultats_merge = compte()
 print(f"Nombre de lycées dans le fichier IPS : {ips}")
 print(f"Nombre de lycées dans le fichier Résultats : {resultats}")
@@ -19,3 +28,6 @@ print(f"Nombre de lycées après le merge : {resultats_merge}")
 l_privees()
 l_publics()
 ecart()
+
+# Nuage de points : IPS et taux de mentions, une couleur par secteur
+ips_taux_secteur()

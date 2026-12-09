@@ -9,6 +9,13 @@ Dans les fichiers la régions porte le même nom, le code de la région est bien
 Dans IPS il faut utiliser `code_region_insee`avec le code `93`pour sortir la bonne data.
 Dans Résultats il faut utiliser `code_region` avec le code `93`pour sortir la bonne data.
 
+### Extraction et Nettoyage
+Lire les deux fichiers avec pd.read_csv, code uai en texte
+Garder la région choisie et l'année : session 2025, rentrée 2024-2025
+Garder les colonnes utiles : uai, secteur, taux_men_total, va_men_total, ips_voie_gt
+Compter les valeurs manquantes de chaque colonne
+Joindre les deux fichiers par le code UAI ; compter les lycées avant et après la jointure
+
 ## Installer
 Ouvrez un terminal dans le dossier du projet (`projet_lycees_region`), créez l'environnement virtuel et installez `pandas` avec `uv` (contenu dans requirements.txt):
 
@@ -28,3 +35,28 @@ Vous devez obtenir la création du fichier `xxx` et la sortie ci-dessous
 ```
 
 ## Résultats
+Code région (IPS) : 93
+Code région (Résultats) : 93
+Nombre de valeurs manquantes par colonne après le merge :
+uai                   0
+code_region           0
+libelle_region        0
+secteur               0
+taux_men_total        0
+va_men_total         13
+code_region_insee     0
+region_academique     0
+ips_voie_gt           0
+dtype: int64
+Nombre de lycées dans le fichier IPS : 260
+Nombre de lycées dans le fichier Résultats : 172
+Nombre de lycées après le merge : 170
+Taux de mentions moyen des lycées privés sous contrat :75.0 %
+IPS moyen des lycées privés sous contrat :128.0
+Taux de mentions moyen des lycées publics :59.5 %
+IPS moyen des lycées publics :110.4
+Écart entre le taux de mentions moyen des lycées privés et publics : 15.5 %
+Écart entre l'IPS moyen des lycées privés et publics : 17.7
+
+Par secteur : nombre de lycées, taux de mentions moyen, IPS moyen, valeur ajoutée moyenne
+Corrélation entre l'IPS et le taux de mentions

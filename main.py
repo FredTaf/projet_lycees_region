@@ -1,9 +1,21 @@
-from stats import code_region
+from stats import code_region, compte, ecart, l_privees, l_publics, verif
 
 # Identifie que le code région soit bien le même dans les deux fichiers
-print("Code région (IPS) :", code_region("PROVENCE-ALPES-COTE D'AZUR")[0])
-print("Code région (Résultats) :", code_region("PROVENCE-ALPES-COTE D'AZUR")[1])
+code_ips, code_res = code_region("PROVENCE-ALPES-COTE D'AZUR")
+print(f"Code région (IPS) : {code_ips}")
+print(f"Code région (Résultats) : {code_res}")
 
-# l_privees(resultats)
-# l_publics(resultats)
-# ecart(resultats)
+# Affiche les valeurs manquantes par colonne.
+print("Nombre de valeurs manquantes par colonne après le merge :")
+print(verif())
+
+ips, resultats, resultats_merge = compte()
+print(f"Nombre de lycées dans le fichier IPS : {ips}")
+print(f"Nombre de lycées dans le fichier Résultats : {resultats}")
+print(f"Nombre de lycées après le merge : {resultats_merge}")
+
+
+# Taux de mentions moyen et écart entre les lycées privés et publics
+l_privees()
+l_publics()
+ecart()

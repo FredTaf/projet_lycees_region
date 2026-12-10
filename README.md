@@ -58,6 +58,12 @@ IPS moyen des lycées publics :110.4
 Écart entre le taux de mentions moyen des lycées privés et publics : 15.5 %
 Écart entre l'IPS moyen des lycées privés et publics : 17.7
 
+| Secteur | Effectif (lycées) | Taux de mentions moyen | IPS moyen | Valeur ajoutée moyenne |
+| :--- | :---: | :---: | :---: | :---: |
+| **Public** | 102 | 59,5 % | 110,4 | +3,2 pts |
+| **Privé sous contrat** | 68 | 75,0 % | 128,0 | +6,5 pts |
+| **Écart (Privé - Public)** | **-34** | **+15,5 pts** | **+17,7 pts** | **+3,3 pts** |
+
 Par secteur : nombre de lycées, taux de mentions moyen, IPS moyen, valeur ajoutée moyenne
 Corrélation entre l'IPS et le taux de mentions
 

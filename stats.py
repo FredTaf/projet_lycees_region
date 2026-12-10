@@ -134,6 +134,10 @@ def stats_par_secteur():
         print(f"Taux de mentions moyen : {taux_men:.1f} %")
         print(f"IPS moyen : {ips_moy:.1f}")
         print(f"Valeur ajoutée moyenne : {va_moy:.1f}\n")
+    # Calcul de la corrélation entre l'IPS et le taux de mentions avec la méthode corr() de pandas cf doc : https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html
+    print(
+        f"Corrélation IPS / Mentions : {resultats['ips_voie_gt'].corr(resultats['taux_men_total']):.2f}"
+    )
 
 
 def ips_taux_secteur():
@@ -220,10 +224,13 @@ def mentions_par_tranche():
         color=["blue", "red"],
     )
 
+    # Affiche le taux de mentions moyen au-dessus de chaque barre
+    # for conteneur, secteur in zip(ax.containers, secteurs):
+    #     ax.bar_label(conteneur, fmt="%.1f")
     # Ajout de l'effectif (n=...) au-dessus de chaque barre
     for conteneur, secteur in zip(ax.containers, secteurs):
-        ax.bar_label(conteneur, fmt="%.1f")
-
+        effectifs = [f"n={val}" for val in stats["effectif"][secteur]]
+        ax.bar_label(conteneur, labels=effectifs, padding=3)
     plt.xlabel("Tranche d'IPS")
     plt.ylabel("Taux de mentions moyen (%)")
     plt.title("Taux de mentions moyen par tranche d'IPS et par secteur")

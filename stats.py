@@ -117,6 +117,25 @@ def ecart():
     print(f"Écart entre l'IPS moyen des lycées privés et publics : {ecart_ips:.1f}")
 
 
+def stats_par_secteur():
+    """
+    Affiche l'effectif, le taux de mentions moyen, l'IPS moyen
+    et la valeur ajoutée moyenne par secteur.
+    """
+    for secteur in ["public", "privé sous contrat"]:
+        groupe = resultats[resultats["secteur"] == secteur]
+        effectif = len(groupe)
+        taux_men = groupe["taux_men_total"].mean()
+        ips_moy = groupe["ips_voie_gt"].mean()
+        va_moy = groupe["va_men_total"].mean()
+
+        print(f"--- Secteur : {secteur} ---")
+        print(f"Effectif : {effectif} lycées")
+        print(f"Taux de mentions moyen : {taux_men:.1f} %")
+        print(f"IPS moyen : {ips_moy:.1f}")
+        print(f"Valeur ajoutée moyenne : {va_moy:.1f}\n")
+
+
 def ips_taux_secteur():
     """
     Nuage de points avec l'IPS et le taux de mentions, avec couleur par secteur.

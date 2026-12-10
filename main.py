@@ -6,6 +6,7 @@ from stats import (
     l_privees,
     l_publics,
     mentions_par_tranche,
+    stats_par_secteur,
     verif,
 )
 
@@ -17,6 +18,9 @@ print(f"Code région (Résultats) : {code_res}")
 # Affiche les valeurs manquantes par colonne.
 print("Nombre de valeurs manquantes par colonne après le merge :")
 print(verif())
+
+# Ajout de stats manquantes après verifs de la matinée
+stats_par_secteur()
 
 # Compte le nombre de lycées dans chaque fichier et après le merge
 ips, resultats, resultats_merge = compte()

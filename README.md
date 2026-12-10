@@ -67,8 +67,13 @@ IPS moyen des lycées publics :110.4
 Par secteur : nombre de lycées, taux de mentions moyen, IPS moyen, valeur ajoutée moyenne
 Corrélation entre l'IPS et le taux de mentions
 
+### Relation entre IPS et taux de mentions par secteur
+![Nuage de points IPS et taux de mentions](figures/nuage-ips-mentions.png)
 * `figures/nuage-ips-mentions.png` : sauve le graphe IPS / mentions / secteurs.
+
+### Taux de mentions moyen par tranche d'IPS
+![Taux de mentions par tranche d'IPS](figures/barres-tranches-ips-mentions.png)
 * `figures/barres-tranches-ips-mentions.png` : sauve le graphe IPS / mentions / secteurs.
 
 ## Conclusions :
-En région PACA en 2025 (2024/2025), les 170 lycées généraux et technologiques affichent un taux de mentions moyen de 75,0 % pour les lycées privés contre 59,5 % dans le public (+15,5 points), un écart porté par une différence d'indice de position sociale moyen de 17,7 points  : 128,0 dans le privé contre 110,4 dans le public.À tranche d'IPS comparable, cet écart se réduit nettement pour s'établir entre 1,1 point voir graphe sur les tranches
+En région PACA à la session 2025 (rentrée 2024-2025), les 170 lycées généraux et technologiques affichent un taux de mentions moyen de 75,0 % dans le privé (IPS moyen de 128,0 ; valeur ajoutée moyenne de +6,5 points) contre 59,5 % dans le public (IPS moyen de 110,4 ; valeur ajoutée moyenne de +3,2 points), soit un écart de 15,5 points de pourcentage (corrélation IPS/mentions de 0,81) qui se réduit nettement à tranche d'IPS comparable.

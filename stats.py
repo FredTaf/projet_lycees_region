@@ -140,6 +140,32 @@ def ips_taux_secteur():
     plt.grid()
     plt.savefig("figures/nuage-ips-mentions.png")
     plt.show()
+    # Code Selim-----------------------------------------------------------------------------------------------
+    # resultats = pd.read_csv("data/resultats-lycees.csv", dtype={"uai": str})
+    # ips = pd.read_csv("data/ips-lycees-rhone.csv", dtype={"uai": str})
+
+    # # Une ligne par lycée : résultats et IPS
+    # lycees = resultats.merge(ips[["uai", "ips_voie_gt"]], on="uai")
+
+    # # Une couleur par secteur, la même dans les deux graphes
+    # couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
+
+    # # 1. Nuage de points : une couleur par secteur
+    # for secteur in ["public", "privé sous contrat"]:
+    #     groupe = lycees[lycees["secteur"] == secteur]
+    #     plt.scatter(
+    #         groupe["ips_voie_gt"],
+    #         groupe["taux_men_total"],
+    #         label=secteur,
+    #         color=couleurs[secteur],
+    #     )
+
+    # plt.xlabel("IPS de la voie générale et technologique")
+    # plt.ylabel("Taux de mentions, en %")
+    # plt.title("IPS et taux de mentions des lycées")
+    # plt.legend()
+    # plt.savefig("figures/nuage-ips-mentions.png")
+    # plt.show()
 
 
 def mentions_par_tranche():
@@ -183,5 +209,24 @@ def mentions_par_tranche():
     plt.ylabel("Taux de mentions moyen (%)")
     plt.title("Taux de mentions moyen par tranche d'IPS et par secteur")
     plt.legend(["Public", "Privé sous contrat"])
+    plt.xticks(rotation=0)  # Améliore l'affichage des étiquettes sur l'axe des x
     plt.savefig("figures/barres-tranches-ips-mentions.png")
     plt.show()
+    # Code Selim-----------------------------------------------------------------------------------------------
+    # # 2. Taux de mentions moyen par tranche d'IPS et par secteur
+    # bornes = [0, 110, 125, 140, 200]
+    # noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+    # lycees["tranche"] = pd.cut(lycees["ips_voie_gt"], bins=bornes, labels=noms)
+
+    # moyennes = lycees.groupby(["tranche", "secteur"], observed=False)["taux_men_total"].mean()
+    # tableau = moyennes.unstack()
+    # print(tableau.round(1))
+    # print(lycees.groupby(["tranche", "secteur"], observed=False).size().unstack())
+
+    # tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+    # plt.xlabel("Tranche d'IPS")
+    # plt.ylabel("Taux de mentions moyen, en %")
+    # plt.title("Taux de mentions moyen par tranche d'IPS")
+    # plt.xticks(rotation=0)
+    # plt.savefig("figures/tranches-ips.png")
+    # plt.show()

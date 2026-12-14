@@ -1,4 +1,4 @@
-# Projet IPS
+# Projet IPS (Brief 6 bis)
 Dans la région `PROVENCE-ALPES-COTE D'AZUR`, les lycées privés font-ils mieux que les lycées publics ?
 
 ## Les données
@@ -37,6 +37,14 @@ Vous devez obtenir la création des fichiers
 ## Résultats
 Code région (IPS) : 93
 Code région (Résultats) : 93
+Lycées avant la jointure : 172
+Lycées après la jointure : 170
+Valeurs manquantes :
+taux_men_total     0
+va_men_total      13
+ips_voie_gt        0
+dtype: int64
+----------------------------------------
 Nombre de valeurs manquantes par colonne après le merge :
 uai                   0
 code_region           0
@@ -47,10 +55,21 @@ va_men_total         13
 code_region_insee     0
 region_academique     0
 ips_voie_gt           0
+ips_etab              0
 dtype: int64
-Nombre de lycées dans le fichier IPS : 260
-Nombre de lycées dans le fichier Résultats : 172
-Nombre de lycées après le merge : 170
+--- Secteur : public ---
+Effectif : 102 lycées
+Taux de mentions moyen : 59.5 %
+IPS moyen : 110.4
+Valeur ajoutée moyenne : 3.2
+
+--- Secteur : privé sous contrat ---
+Effectif : 68 lycées
+Taux de mentions moyen : 75.0 %
+IPS moyen : 128.0
+Valeur ajoutée moyenne : 6.5
+
+Corrélation IPS / Mentions : 0.81
 Taux de mentions moyen des lycées privés sous contrat :75.0 %
 IPS moyen des lycées privés sous contrat :128.0
 Taux de mentions moyen des lycées publics :59.5 %
@@ -58,11 +77,23 @@ IPS moyen des lycées publics :110.4
 Écart entre le taux de mentions moyen des lycées privés et publics : 15.5 %
 Écart entre l'IPS moyen des lycées privés et publics : 17.7
 
-| Secteur | Effectif (lycées) | Taux de mentions moyen | IPS moyen | Valeur ajoutée moyenne |
-| :--- | :---: | :---: | :---: | :---: |
-| **Public** | 102 | 59,5 % | 110,4 | +3,2 pts |
-| **Privé sous contrat** | 68 | 75,0 % | 128,0 | +6,5 pts |
-| **Écart (Privé - Public)** | **-34** | **+15,5 pts** | **+17,7 pts** | **+3,3 pts** |
+### IPS moyen par secteur
+
+| Secteur | IPS voie GT (`ips_voie_gt`) | IPS établissement (`ips_etab`) |
+| :--- | :---: | :---: |
+| **Privé sous contrat** | 128.0 | 126.0 |
+| **Public** | 110.4 | 108.1 |
+
+### Répartition des effectifs par tranche d'IPS
+
+| Tranche d'IPS | Privé sous contrat | Public |
+| :--- | :---: | :---: |
+| **Moins de 110** | 6 | 48 |
+| **110 à 125** | 18 | 44 |
+| **125 à 140** | 31 | 9 |
+| **Plus de 140** | 13 | 1 |
+
+**Total :** 170 lycées sur 170
 
 Par secteur : nombre de lycées, taux de mentions moyen, IPS moyen, valeur ajoutée moyenne
 Corrélation entre l'IPS et le taux de mentions

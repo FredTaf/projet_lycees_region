@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 
+################################################################################
 # Lire les deux fichiers avec pd.read_csv, code uai en texte, j'ai ajouté les codes région en texte.
 # Lire le fichier IPS Lycées.
 lycees_ips = pd.read_csv(
@@ -12,6 +13,7 @@ lycees_resultats = pd.read_csv(
 )
 
 
+################################################################################
 # Fonction de vérification que le code région soit bien le même dans les deux fichiers
 def code_region(region_nom):
     """
@@ -27,6 +29,39 @@ def code_region(region_nom):
     )
 
 
+################################################################################
+# Récupération des codes région pour PACA
+code_reg_ips, code_reg_res = code_region("PROVENCE-ALPES-COTE D'AZUR")
+################################################################################
+# 3. Filtrage sur la région PACA, l'année et sélection des colonnes utiles (avant jointure)
+paca_resultats = lycees_resultats[
+    (lycees_resultats["code_region"] == code_reg_res)
+    & (lycees_resultats["annee"] == 2025)
+][
+    [
+        "uai",
+        "code_region",
+        "libelle_region",
+        "secteur",
+        "taux_men_total",
+        "va_men_total",
+    ]
+].copy()
+
+
+################################################################################
+def verif_jointure():
+    """
+    Affiche le nombre de lycées PACA avant/après la jointure
+    et les valeurs manquantes sur les colonnes analysées.
+    """
+    print("Lycées avant la jointure :", len(paca_resultats))
+    print("Lycées après la jointure :", len(resultats))
+    print("Valeurs manquantes :")
+    print(resultats[["taux_men_total", "va_men_total", "ips_voie_gt"]].isna().sum())
+    print("-" * 40)
+
+
 # Garder la région choisie et l'année : session 2025, rentrée 2024-2025
 lycees_resultats = lycees_resultats[
     (lycees_resultats["code_region"] == code_region("PROVENCE-ALPES-COTE D'AZUR")[1])
@@ -40,7 +75,7 @@ lycees_ips = lycees_ips[
 
 # Garder les colonnes utiles
 lycees_ips = lycees_ips[
-    ["uai", "code_region_insee", "region_academique", "ips_voie_gt"]
+    ["uai", "code_region_insee", "region_academique", "ips_voie_gt", "ips_etab"]
 ]
 lycees_resultats = lycees_resultats[
     [
@@ -65,13 +100,6 @@ def verif():
     # return nb_ips, nb_res, nb_merge
 
 
-def compte():
-    """
-    Compte le nombre de lycées dans chaque fichier.
-    """
-    return len(lycees_ips), len(lycees_resultats), len(resultats)
-
-
 def l_privees():
     """
     Filtre les résultats pour ne conserver que les établissements privés.
@@ -94,6 +122,10 @@ def l_publics():
         f"Taux de mentions moyen des lycées publics :{lycees_publics['taux_men_total'].mean():.1f} %"
     )
     print(f"IPS moyen des lycées publics :{lycees_publics['ips_voie_gt'].mean():.1f}")
+
+
+def pub_priv():
+    print(resultats.groupby("secteur")[["ips_voie_gt", "ips_etab"]].mean().round(1))
 
 
 def ecart():
@@ -140,6 +172,29 @@ def stats_par_secteur():
     )
 
 
+def verif_tranches_ips():
+    """
+    Répartit les lycées par tranches d'IPS et par secteur,
+    et vérifie que le total correspond bien au nombre de lycées.
+    """
+    bornes = [0, 110, 125, 140, 200]
+    noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+
+    # Création de la colonne tranche sur ton tableau PACA fusionné
+    resultats["tranche"] = pd.cut(resultats["ips_voie_gt"], bins=bornes, labels=noms)
+
+    effectifs = resultats.pivot_table(
+        index="tranche",
+        columns="secteur",
+        values="uai",
+        aggfunc="count",
+        observed=False,
+    )
+    print(effectifs)
+    print("Total :", effectifs.sum().sum(), "lycées sur", len(resultats))
+    print("-" * 40)
+
+
 def ips_taux_secteur():
     """
     Nuage de points avec l'IPS et le taux de mentions, avec couleur par secteur.
@@ -163,32 +218,6 @@ def ips_taux_secteur():
     plt.grid()
     plt.savefig("figures/nuage-ips-mentions.png")
     plt.show()
-    # Code Selim-----------------------------------------------------------------------------------------------
-    # resultats = pd.read_csv("data/resultats-lycees.csv", dtype={"uai": str})
-    # ips = pd.read_csv("data/ips-lycees-rhone.csv", dtype={"uai": str})
-
-    # # Une ligne par lycée : résultats et IPS
-    # lycees = resultats.merge(ips[["uai", "ips_voie_gt"]], on="uai")
-
-    # # Une couleur par secteur, la même dans les deux graphes
-    # couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
-
-    # # 1. Nuage de points : une couleur par secteur
-    # for secteur in ["public", "privé sous contrat"]:
-    #     groupe = lycees[lycees["secteur"] == secteur]
-    #     plt.scatter(
-    #         groupe["ips_voie_gt"],
-    #         groupe["taux_men_total"],
-    #         label=secteur,
-    #         color=couleurs[secteur],
-    #     )
-
-    # plt.xlabel("IPS de la voie générale et technologique")
-    # plt.ylabel("Taux de mentions, en %")
-    # plt.title("IPS et taux de mentions des lycées")
-    # plt.legend()
-    # plt.savefig("figures/nuage-ips-mentions.png")
-    # plt.show()
 
 
 def mentions_par_tranche():
@@ -238,21 +267,52 @@ def mentions_par_tranche():
     plt.xticks(rotation=0)  # Améliore l'affichage des étiquettes sur l'axe des x
     plt.savefig("figures/barres-tranches-ips-mentions.png")
     plt.show()
-    # Code Selim-----------------------------------------------------------------------------------------------
-    # # 2. Taux de mentions moyen par tranche d'IPS et par secteur
-    # bornes = [0, 110, 125, 140, 200]
-    # noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
-    # lycees["tranche"] = pd.cut(lycees["ips_voie_gt"], bins=bornes, labels=noms)
+    ###########################################################################################################
 
-    # moyennes = lycees.groupby(["tranche", "secteur"], observed=False)["taux_men_total"].mean()
-    # tableau = moyennes.unstack()
-    # print(tableau.round(1))
-    # print(lycees.groupby(["tranche", "secteur"], observed=False).size().unstack())
 
-    # tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
-    # plt.xlabel("Tranche d'IPS")
-    # plt.ylabel("Taux de mentions moyen, en %")
-    # plt.title("Taux de mentions moyen par tranche d'IPS")
-    # plt.xticks(rotation=0)
-    # plt.savefig("figures/tranches-ips.png")
-    # plt.show()
+# Code Selim-----------------------------------------------------------------------------------------------
+# resultats = pd.read_csv("data/resultats-lycees.csv", dtype={"uai": str})
+# ips = pd.read_csv("data/ips-lycees-rhone.csv", dtype={"uai": str})
+
+# # Une ligne par lycée : résultats et IPS
+# lycees = resultats.merge(ips[["uai", "ips_voie_gt"]], on="uai")
+
+# # Une couleur par secteur, la même dans les deux graphes
+# couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
+
+# # 1. Nuage de points : une couleur par secteur
+# for secteur in ["public", "privé sous contrat"]:
+#     groupe = lycees[lycees["secteur"] == secteur]
+#     plt.scatter(
+#         groupe["ips_voie_gt"],
+#         groupe["taux_men_total"],
+#         label=secteur,
+#         color=couleurs[secteur],
+#     )
+
+# plt.xlabel("IPS de la voie générale et technologique")
+# plt.ylabel("Taux de mentions, en %")
+# plt.title("IPS et taux de mentions des lycées")
+# plt.legend()
+# plt.savefig("figures/nuage-ips-mentions.png")
+# plt.show()
+###########################################################################################################
+###########################################################################################################
+# Code Selim-----------------------------------------------------------------------------------------------
+# # 2. Taux de mentions moyen par tranche d'IPS et par secteur
+# bornes = [0, 110, 125, 140, 200]
+# noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+# lycees["tranche"] = pd.cut(lycees["ips_voie_gt"], bins=bornes, labels=noms)
+
+# moyennes = lycees.groupby(["tranche", "secteur"], observed=False)["taux_men_total"].mean()
+# tableau = moyennes.unstack()
+# print(tableau.round(1))
+# print(lycees.groupby(["tranche", "secteur"], observed=False).size().unstack())
+
+# tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+# plt.xlabel("Tranche d'IPS")
+# plt.ylabel("Taux de mentions moyen, en %")
+# plt.title("Taux de mentions moyen par tranche d'IPS")
+# plt.xticks(rotation=0)
+# plt.savefig("figures/tranches-ips.png")
+# plt.show()

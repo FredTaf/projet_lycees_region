@@ -254,12 +254,10 @@ def mentions_par_tranche():
     )
 
     # Affiche le taux de mentions moyen au-dessus de chaque barre
-    # for conteneur, secteur in zip(ax.containers, secteurs):
-    #     ax.bar_label(conteneur, fmt="%.1f")
     # Ajout de l'effectif (n=...) au-dessus de chaque barre
     for conteneur, secteur in zip(ax.containers, secteurs):
         effectifs = [f"n={val}" for val in stats["effectif"][secteur]]
-        ax.bar_label(conteneur, labels=effectifs, padding=3)
+        ax.bar_label(conteneur, labels=effectifs, padding=3, fontsize=8)
     plt.xlabel("Tranche d'IPS")
     plt.ylabel("Taux de mentions moyen (%)")
     plt.title("Taux de mentions moyen par tranche d'IPS et par secteur")
